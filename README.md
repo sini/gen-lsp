@@ -17,7 +17,7 @@ gen-lsp is a **boundary / tooling library**, the mirror image of
 [gen-flake](https://github.com/sini/gen-flake). gen-flake is the one boundary that crosses resolved gen
 **values** *out into nixpkgs* to build NixOS systems. gen-lsp is the boundary that crosses those same
 value shapes *out to nixd and MCP* — an editor language server and an agent tool surface. Neither is
-framework substrate: gen-lsp is **not** in `mkGenLibs`, it drives nothing, it imports nothing. It reads a
+framework substrate: gen-lsp is **not** in the hub roster (`gen.lib.roster`), it drives nothing, it imports nothing. It reads a
 shape and re-emits it.
 
 | Library                                            | Role                                                                                                           |
