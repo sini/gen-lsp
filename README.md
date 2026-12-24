@@ -13,21 +13,22 @@ function bundles — and re-keys them into the exact shapes those tools consume.
 
 ## The gen ecosystem, and where gen-lsp sits
 
-gen-lsp is a **boundary / tooling library**, the mirror image of
-[gen-flake](https://github.com/sini/gen-flake). gen-flake is the one boundary that crosses resolved gen
-**values** *out into nixpkgs* to build NixOS systems. gen-lsp is the boundary that crosses those same
-value shapes *out to nixd and MCP* — an editor language server and an agent tool surface. Neither is
-framework substrate: gen-lsp is **not** in the hub roster (`gen.lib.roster`), it drives nothing, it imports nothing. It reads a
-shape and re-emits it.
+gen-lsp is a **boundary / tooling library**, the mirror image of the terminal crossing. There, the
+[Gen hub](https://github.com/sini/gen)'s `lib.compose` resolves a Gen module tree to values, and
+[gen-delivery](https://github.com/sini/gen-delivery)'s `realize` hands those resolved **values** to
+per-class terminals that build NixOS systems *out in nixpkgs*. gen-lsp is the boundary that crosses
+those same value shapes *out to nixd and MCP* — an editor language server and an agent tool surface.
+gen-lsp is not framework substrate: it is **not** in the hub roster (`gen.lib.roster`), it drives
+nothing, it imports nothing. It reads a shape and re-emits it.
 
-| Library                                            | Role                                                                                                           |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [gen-prelude](https://github.com/sini/gen-prelude) | Pure nixpkgs-lib-free utility base (builtins re-exports + vendored lib utils)                                  |
-| [gen-merge](https://github.com/sini/gen-merge)     | Byte-mode module merge engine (`evalModuleTree`, byte-identical to `lib.evalModules` over the priority subset) |
-| [gen-schema](https://github.com/sini/gen-schema)   | Typed registries (kinds, instances, collections, refs) re-hosted on gen-merge                                  |
-| [gen-aspects](https://github.com/sini/gen-aspects) | Aspect type system (traits, classification, dispatch) re-hosted on gen-merge                                   |
-| [gen-flake](https://github.com/sini/gen-flake)     | The nixpkgs boundary — compose purely, inject resolved values, build NixOS systems                             |
-| [gen-lsp](https://github.com/sini/gen-lsp)         | **This lib** — the nixd/MCP boundary: project a gen option / aspect / gen-lib surface for editors and agents   |
+| Library                                              | Role                                                                                                           |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [gen-prelude](https://github.com/sini/gen-prelude)   | Pure nixpkgs-lib-free utility base (builtins re-exports + vendored lib utils)                                  |
+| [gen-merge](https://github.com/sini/gen-merge)       | Byte-mode module merge engine (`evalModuleTree`, byte-identical to `lib.evalModules` over the priority subset) |
+| [gen-schema](https://github.com/sini/gen-schema)     | Typed registries (kinds, instances, collections, refs) re-hosted on gen-merge                                  |
+| [gen-aspects](https://github.com/sini/gen-aspects)   | Aspect type system (traits, classification, dispatch) re-hosted on gen-merge                                   |
+| [gen-delivery](https://github.com/sini/gen-delivery) | The terminal crossing — `realize` hands resolved values to per-class terminals that build NixOS systems        |
+| [gen-lsp](https://github.com/sini/gen-lsp)           | **This lib** — the nixd/MCP boundary: project a gen option / aspect / gen-lib surface for editors and agents   |
 
 gen-lsp reads the outputs of the composition engines (option trees from gen-merge, aspect instances from
 gen-aspects, lib bundles from anywhere) but depends on none of them — they appear only as CI *fixtures*
