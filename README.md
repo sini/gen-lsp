@@ -1,6 +1,6 @@
 # gen-lsp — LSP/MCP projection tooling for the gen module stack
 
-[![CI](https://github.com/sini/gen-lsp/actions/workflows/ci.yml/badge.svg)](https://github.com/sini/gen-lsp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?logo=github)](https://github.com/sponsors/sini)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?logo=github)](https://github.com/sponsors/sini)
 
 gen-lsp turns a gen fleet's **option / aspect / gen-lib API surface** into editor- and agent-facing
 artifacts — the option tree a [nixd](https://github.com/nix-community/nixd) worker walks for hovers and
